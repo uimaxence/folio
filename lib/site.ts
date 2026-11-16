@@ -39,9 +39,9 @@ export const stats = {
   clientsSuivis: 5,
   /** Résultat sourcé, cité aussi sur la page de la réalisation. */
   resultat: {
-    valeur: "×3,2",
-    texte: "la valeur du trafic Google de Fenêtres-sur-Loir, en cinq mois",
-    source: "Relevé DataForSEO du 5 septembre 2026",
+    valeur: "×2,8",
+    texte: "de clics Google pour Fenêtres-sur-Loir, entre mars et octobre 2026",
+    source: "Search Console : 186 clics en mars, 518 en octobre",
   },
 } as const;
 

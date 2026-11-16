@@ -38,12 +38,12 @@ export const projects: Project[] = [
     fait: [
       "Une page par zone d'intervention et une fiche Google réglée champ par champ.",
       "Un catalogue produits structuré et un formulaire de devis simple.",
-      "Chaque mois : position sur Google, avis, annuaires. Valeur du trafic Google ×3,2 en cinq mois (relevé DataForSEO du 5 septembre 2026).",
+      "Chaque mois : position sur Google, avis, annuaires. Clics Google ×2,8 entre mars et octobre 2026, 186 puis 518 par mois (Search Console).",
     ],
     resultat: {
-      valeur: "×3,2",
-      texte: "trafic Google en cinq mois",
-      source: "Relevé DataForSEO du 5 septembre 2026",
+      valeur: "×2,8",
+      texte: "clics Google entre mars et octobre 2026",
+      source: "Search Console, 186 puis 518 clics par mois",
     },
   },
   {
