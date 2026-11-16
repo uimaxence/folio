@@ -20,7 +20,7 @@ export type Project = {
   resultat?: { valeur: string; texte: string; source: string };
 };
 
-/** Les sept sites présentés, dans l'ordre d'affichage. Capture : /public/shots/<slug>.jpg */
+/** Les neuf sites présentés, dans l'ordre d'affichage. Capture : /public/shots/<slug>.jpg (2560 × 1600) */
 export const projects: Project[] = [
   {
     slug: "fenetres-sur-loir",
@@ -45,6 +45,44 @@ export const projects: Project[] = [
       texte: "trafic Google en cinq mois",
       source: "Relevé DataForSEO du 5 septembre 2026",
     },
+  },
+  {
+    slug: "fenetres-luz",
+    name: "Fenêtres & Vérandas Luz",
+    categorie: "Site vitrine",
+    annee: "2026",
+    url: "https://www.fenetresluz.com/",
+    secteur: "Menuiserie et vérandas · Charente-Maritime",
+    tagline:
+      "Menuisier-installateur à Jonzac et Royan : fenêtres, portes, vérandas, pergolas, volets et portails. Refonte du site, une page par prestation et par agence, et le référencement local chaque mois.",
+    cible:
+      "Propriétaires de maisons en Charente-Maritime, dans l'ouest de la Charente et le nord de la Gironde, qui rénovent, agrandissent ou équipent leur extérieur.",
+    pourquoi:
+      "Rendre lisible une offre large, onze prestations et deux agences, rassurer avec les labels et les avis, et amener à la demande de devis.",
+    fait: [
+      "Une page par prestation, des fenêtres aux pergolas bioclimatiques, et une page par agence, Jonzac et Royan.",
+      "Les labels RGE, Qualibat et Menuisier d'Excellence MéO, les avis Google des deux agences et le parcours en quatre étapes, du rendez-vous à la pose.",
+      "Chaque mois : position sur Google, fiches Google des deux agences, avis, annuaires.",
+    ],
+  },
+  {
+    slug: "malinge-associes",
+    name: "Malinge & Associés",
+    categorie: "Site vitrine",
+    annee: "2026",
+    url: "https://www.malingeassocies.fr/",
+    secteur: "Menuiserie et agencement · Mauges",
+    tagline:
+      "Menuiserie et agencement sur mesure dans les Mauges, de la conception à la pose. Refonte du site, huit familles de produits, une page par commune desservie, et le référencement local chaque mois.",
+    cible:
+      "Particuliers des Mauges, du Choletais et de l'agglomération angevine qui rénovent ou construisent, et veulent un seul interlocuteur de l'étude à la pose.",
+    pourquoi:
+      "Montrer un atelier de huit personnes qui étudie, fabrique et pose en interne, rassurer avec les labels et les avis, puis déclencher la demande de devis depuis chaque commune.",
+    fait: [
+      "Huit familles de produits, des portes d'entrée au mobilier sur mesure, chacune avec sa page.",
+      "Une page par commune desservie : Beaupréau, Cholet, Chemillé, Sèvremoine, Angers. Les labels RGE Qualibat et Menuisier d'Excellence MéO, les avis Google, un devis gratuit depuis chaque page.",
+      "Chaque mois : position sur Google, fiche Google, avis, annuaires.",
+    ],
   },
   {
     slug: "victoria-luz",

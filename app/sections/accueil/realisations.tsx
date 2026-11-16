@@ -1,7 +1,7 @@
 import { Acc, CarteProjet, Conteneur, Lien, Repere, Section } from "../../components/ui";
 import { projects } from "@/lib/projects";
 
-/** Sept sites présentés (plus de dix en ligne) : le premier en grand avec son texte, les six autres en grille décalée.
+/** Neuf sites présentés (plus de dix en ligne) : le premier en grand avec son texte, les autres en grille décalée.
     Chaque carte montre sa fiche technique au survol. Chaque site a sa page. */
 export function Realisations() {
   const [premier, ...autres] = projects;
