@@ -1,5 +1,12 @@
 # Direction artistique, ton et contenu du site — Maxence Cailleau
 
+> **16 décembre 2026 : ce fichier ne décrit plus le site.** La DA « sobre » (papier, Archivo, mot en dégradé, bande lime, tutoiement) est abandonnée sur le site, branche `refonte-da`. Elle reste la référence des carrousels et des bannières. Le site suit désormais :
+> - **Design suisse, clarté iOS, ordres de grandeur de designme.agency.** Blanc `#FFFFFF`, sections alternées `#FAFAFA`, encre `#111111`, secondaire à 62 %. Un seul accent : le violet en aplat `#7354F5` (l'ancien `#7C5CFF` foncé pour le contraste AA), réservé aux boutons et aux liens. Le vert ne sert qu'à la pastille « Accompagnement en cours ».
+> - **Inter Tight 600 pour les titres, Inter pour le texte.** Tout aligné à gauche, grille de 12 colonnes, 1 200 px, espacements multiples de 8.
+> - **Angles droits** (2 px sur les boutons, 4 px sur les cartes), filets de 1 px, aucune ombre, aucun dégradé. Pas de surtitre en capitales, pas d'icône, des tirets à la place des puces.
+> - **Vouvoiement**, phrases courtes, zéro jargon.
+> - Les tokens sont dans `app/globals.css` (`:root`), les clients dans `data/clients.ts`.
+
 > **16 novembre 2026 : retour à la version 2.1.** L'univers « Trail & Code » (massif, grain, mono, mode nuit, dock, scramble), mis en ligne du 22 octobre au 16 novembre, est abandonné : Maxence préférait l'ancien design. Ce qui reste de cette période et ne revient pas en arrière :
 > - **Neuf réalisations** (Fenêtres & Vérandas Luz et Malinge & Associés ajoutés), **+10 sites en ligne** (`stats.sitesEnLigne`), le résultat Fenêtres-sur-Loir tiré de la Search Console (clics Google ×2,8 entre mars et octobre 2026).
 > - **Aucune mention d'outil ou de technique** dans les textes (champ `technos` supprimé de `lib/projects.ts`) ; les pages réalisations donnent secteur, année, résultat sourcé.

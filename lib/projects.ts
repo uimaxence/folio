@@ -16,11 +16,13 @@ export type Project = {
   pourquoi: string;
   /** Ce que j'ai fait, en trois points. Un chiffre seulement avec sa source. */
   fait: string[];
+  /** false = ni capture, ni lien vers le site (même règle que `showSite` dans data/clients.ts). */
+  montrerSite?: boolean;
   /** Un résultat chiffré, seulement avec sa source. Sans source, rien ne s'affiche. */
   resultat?: { valeur: string; texte: string; source: string };
 };
 
-/** Les neuf sites présentés, dans l'ordre d'affichage. Capture : /public/shots/<slug>.jpg (2560 × 1600) */
+/** Les pages /realisations/<slug>. Boost a sa propre page, /clients/boost. Capture : /public/shots/<slug>.jpg (2560 × 1600) */
 export const projects: Project[] = [
   {
     slug: "fenetres-sur-loir",
@@ -52,6 +54,7 @@ export const projects: Project[] = [
     categorie: "Site vitrine",
     annee: "2026",
     url: "https://www.fenetresluz.com/",
+    montrerSite: false,
     secteur: "Menuiserie et vérandas · Charente-Maritime",
     tagline:
       "Menuisier-installateur à Jonzac et Royan : fenêtres, portes, vérandas, pergolas, volets et portails. Refonte du site, une page par prestation et par agence, et le référencement local chaque mois.",
@@ -136,24 +139,6 @@ export const projects: Project[] = [
       "Une direction artistique fidèle à l'univers de l'association.",
       "Les événements et la programmation à venir en première page.",
       "Un formulaire de contact et les liens vers les réseaux.",
-    ],
-  },
-  {
-    slug: "joinboost",
-    name: "Boost",
-    categorie: "App / Branding",
-    annee: "2025",
-    url: "https://www.joinboost.fr/",
-    secteur: "Programme pour entrepreneurs",
-    tagline:
-      "Programme d'accélération pour jeunes entrepreneurs : maquettes de l'application, identité complète et site de candidature.",
-    cible: "Porteurs de projets et jeunes fondateurs qui cherchent un collectif pour lancer leur entreprise.",
-    pourquoi:
-      "Un programme neuf : il fallait une identité reconnaissable et une page qui donne envie de candidater.",
-    fait: [
-      "Le branding complet et les maquettes de l'application.",
-      "Une page de présentation claire, orientée vers la candidature.",
-      "Une base pensée pour évoluer avec la communauté.",
     ],
   },
   {

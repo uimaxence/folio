@@ -1,20 +1,14 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Contact } from "../../sections/accueil/contact";
-import {
-  Badge,
-  Btn,
-  Capture,
-  Conteneur,
-  Lien,
-  ListeFleches,
-  Section,
-} from "../../components/ui";
+import { Contact } from "../../components/contact";
 import { project, projectShot, projects } from "@/lib/projects";
 import { fr } from "@/lib/texte";
 
 type Props = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -38,93 +32,89 @@ export default async function Realisation({ params }: Props) {
   const p = project(slug);
   if (!p) notFound();
 
+  const montrer = p.montrerSite !== false;
   const i = projects.findIndex((x) => x.slug === p.slug);
-  const precedent = projects[(i - 1 + projects.length) % projects.length];
-  const suivant = projects[(i + 1) % projects.length];
+  const voisins = [projects[(i - 1 + projects.length) % projects.length], projects[(i + 1) % projects.length]];
 
   return (
     <>
-      <Section halo pad={false} className="pt-12 pb-10 md:pt-20 md:pb-16">
-        <Conteneur>
-          <Link href="/#realisations" className="t-meta hover:text-ink transition-colors">
-            ← Toutes les réalisations
-          </Link>
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Badge>{p.categorie}</Badge>
-            <span className="pilule-grise">{p.annee}</span>
-          </div>
-          <h1 className="t-hook mt-6 max-w-[14ch]">{p.name}</h1>
-          <p className="t-intro mt-6 max-w-[58ch]">{fr(p.tagline)}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Btn href={p.url} external>
-              Voir le site
-            </Btn>
-          </div>
-          <Capture
-            src={projectShot(p.slug)}
-            alt={`La page d’accueil du site ${p.name}`}
-            ratio="16 / 10"
-            estompe={false}
-            priority
-            sizes="(min-width: 1280px) 1200px, 100vw"
-            className="mt-12 md:mt-16"
-          />
-        </Conteneur>
-      </Section>
+      <section className="hero">
+        <div className="conteneur">
+          <p className="petit">
+            <Link href="/#clients" className="lien">
+              Tous les clients
+            </Link>
+          </p>
+          <h1 className="mt-6">{p.name}</h1>
+          <p className="petit secondaire mt-6">
+            {p.secteur} · {p.annee}
+          </p>
+          <p className="intro mt-4">{fr(p.tagline)}</p>
+          {montrer && (
+            <>
+              <p className="mt-8">
+                <a href={p.url} target="_blank" rel="noreferrer noopener" className="btn btn-secondaire">
+                  Voir le site
+                </a>
+              </p>
+              <Image
+                src={projectShot(p.slug)}
+                alt={`La page d’accueil du site ${p.name}`}
+                width={2560}
+                height={1600}
+                sizes="(min-width: 1296px) 1200px, 100vw"
+                loading="eager"
+                fetchPriority="high"
+                className="mt-12 w-full h-auto border border-line rounded-[4px]"
+              />
+            </>
+          )}
+        </div>
+      </section>
 
-      <Section pad={false} className="py-12 md:py-20">
-        <Conteneur className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5 grid gap-10 content-start">
-            <div>
+      <section className="section section-alt">
+        <div className="conteneur grille">
+          <ul className="lignes lg:col-span-6!">
+            <li>
               <h2 className="t-h3">Pour qui</h2>
-              <p className="t-corps mt-3 max-w-[48ch]">{fr(p.cible)}</p>
-            </div>
-            <div>
+              <p>{fr(p.cible)}</p>
+            </li>
+            <li>
               <h2 className="t-h3">Pourquoi</h2>
-              <p className="t-corps mt-3 max-w-[48ch]">{fr(p.pourquoi)}</p>
-            </div>
-          </div>
-          <div className="lg:col-span-7 lg:pl-6">
+              <p>{fr(p.pourquoi)}</p>
+            </li>
+          </ul>
+          <div className="lg:col-start-8! lg:col-span-5!">
             <h2 className="t-h3">Ce que j’ai fait</h2>
-            <ListeFleches items={p.fait.map(fr)} className="mt-5 t-puce" />
+            <ul className="tirets mt-4">
+              {p.fait.map((f) => (
+                <li key={f}>{fr(f)}</li>
+              ))}
+            </ul>
             {p.resultat && (
-              <p className="t-meta mt-6">
-                {p.resultat.valeur} {p.resultat.texte} · {p.resultat.source}
+              <p className="petit secondaire mt-6">
+                {fr(`${p.resultat.valeur} ${p.resultat.texte} · ${p.resultat.source}`)}
               </p>
             )}
           </div>
-        </Conteneur>
-      </Section>
+        </div>
+      </section>
 
-      <Section pad={false} className="py-12 md:py-20">
-        <Conteneur>
+      <section className="section">
+        <div className="conteneur">
           <h2 className="t-h3">Autres réalisations</h2>
-          <ul className="mt-6 grid gap-6 sm:grid-cols-2 list-none p-0 m-0">
-            {[precedent, suivant].map((a) => (
+          <ul className="colonnes mt-6">
+            {voisins.map((a) => (
               <li key={a.slug}>
-                <Link href={`/realisations/${a.slug}`} className="block group">
-                  <Capture
-                    src={projectShot(a.slug)}
-                    alt={`La page d’accueil du site ${a.name}`}
-                    ratio="16 / 10"
-                    estompe={false}
-                    petite
-                    sizes="(min-width: 1024px) 580px, 100vw"
-                    className="transition-transform duration-200 ease-out group-hover:-translate-y-1"
-                  />
-                  <div className="mt-4 flex flex-wrap items-center gap-2">
-                    <span className="t-h4">{a.name}</span>
-                    <span className="pilule-grise">{a.categorie}</span>
-                  </div>
+                <Link href={`/realisations/${a.slug}`} className="lien">
+                  {a.name}
                 </Link>
+                <p className="petit">{a.secteur}</p>
               </li>
             ))}
           </ul>
-          <div className="mt-8">
-            <Lien href="/#realisations">Voir les réalisations</Lien>
-          </div>
-        </Conteneur>
-      </Section>
+        </div>
+      </section>
 
       <Contact />
     </>

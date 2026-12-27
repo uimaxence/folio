@@ -10,16 +10,15 @@ export const site = {
   accroche: "développement web & accompagnement SEO",
   url: "https://maxencecailleau.fr",
   email: "maxencecailleau.pro@gmail.com",
+  /** Tel qu'il s'affiche. Vide = non affiché. */
+  telephone: "07 87 94 98 06",
   ville: "Angers",
   zone: "Angers · à distance partout",
 
   linkedin: "https://www.linkedin.com/in/maxence-cailleau-814871197/",
   /** À REMPLIR : URL du profil Instagram (vide = lien masqué). */
   instagram: "",
-  /** Prise de rendez-vous : 30 min, gratuit, sans engagement. */
-  calUrl: "https://cal.com/mc.maxence/appel-de-decouverte",
-  /** À REMPLIR : SIREN, affiché dans les mentions légales quand renseigné. */
-  siren: "",
+  siren: "980611560",
 
   tarifs: {
     /** Création d'un site, « à partir de ». */
@@ -30,22 +29,12 @@ export const site = {
     accompagnement: 90,
     engagementMois: 9,
   },
-} as const;
-
-/** Chiffres de réassurance, tous vérifiables sur le site. À CONFIRMER : le nombre de clients accompagnés chaque mois. */
-export const stats = {
-  /** Sites en ligne, tous clients confondus. Chiffre donné par Maxence le 28 octobre 2026 ; sept sont présentés sur le site. */
-  sitesEnLigne: "+10",
-  clientsSuivis: 5,
-  /** Résultat sourcé, cité aussi sur la page de la réalisation. */
-  resultat: {
-    valeur: "×2,8",
-    texte: "de clics Google pour Fenêtres-sur-Loir, entre mars et octobre 2026",
-    source: "Search Console : 186 clics en mars, 518 en octobre",
-  },
-} as const;
+};
 
 export const mailtoHref = `mailto:${site.email}`;
+
+/** « 06 12 34 56 78 » → « tel:+33612345678 ». */
+export const telHref = `tel:${site.telephone.replace(/[^\d+]/g, "").replace(/^0/, "+33")}`;
 
 /** « 900 € », « 1 500 € » : espace fine avant le symbole. */
 export function euros(n: number): string {
@@ -80,7 +69,7 @@ export const chiffres = {
   },
   top3: {
     valeur: "6 à 9 mois",
-    texte: "pour viser le top 3 dans ta zone",
+    texte: "pour viser le top 3 dans votre zone",
     source: "Mon estimation, selon la concurrence du secteur",
   },
 } satisfies Record<string, Chiffre>;

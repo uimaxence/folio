@@ -1,17 +1,22 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { SiteHeader } from "./components/site-header";
 import { SiteFooter } from "./components/site-footer";
+import { SiteHeader } from "./components/site-header";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-/* Une seule police, Archivo variable (graisses 100 à 900, largeur figée à 100 % : 33 Ko), auto-hébergée.
-   L'italique reste dans public/fonts pour une éventuelle citation entière : on ne la charge pas. */
-const archivo = localFont({
-  src: "../public/fonts/archivo.woff2",
+/* Deux polices variables (sous-ensemble latin, licence OFL), auto-hébergées via next/font :
+   Inter Tight pour les titres, Inter pour le texte. Aucun appel à Google Fonts, ni au build ni chez le visiteur. */
+const interTight = localFont({
+  src: "./fonts/inter-tight-latin.woff2",
   weight: "100 900",
-  style: "normal",
-  variable: "--font-archivo",
+  variable: "--font-inter-tight",
+  display: "swap",
+});
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
+  weight: "100 900",
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -22,7 +27,7 @@ export const metadata: Metadata = {
     template: `%s · ${site.name}`,
   },
   description:
-    "Je dessine, je code et je mets en ligne des sites pour artisans, commerçants et indépendants. Ensuite je m'occupe de ta place sur Google, chaque mois. Basé à Angers, à distance partout en France.",
+    "Je conçois des sites pour artisans, commerçants et indépendants, puis je m'occupe de votre place sur Google, chaque mois. Basé à Angers, à distance partout en France.",
   openGraph: {
     locale: "fr_FR",
     type: "website",
@@ -32,14 +37,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr" className={`${archivo.variable} h-full`}>
-      <body className="min-h-full flex flex-col font-sans">
+    <html lang="fr" className={`${interTight.variable} ${inter.variable}`}>
+      <body className="min-h-dvh flex flex-col">
+        {/* Sans JavaScript, rien ne reste masqué en attente d'une apparition. */}
+        <noscript>
+          <style>{".apparait,.apparait.echelonne>*{opacity:1;transform:none}"}</style>
+        </noscript>
         <SiteHeader />
-        {/* La page porte la grille fine : aucune coupure entre les sections. */}
-        <main className="page flex-1">
-          <div aria-hidden className="calque calque-grille" />
-          {children}
-        </main>
+        <main className="flex-1">{children}</main>
         <SiteFooter />
       </body>
     </html>

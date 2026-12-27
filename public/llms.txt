@@ -1,33 +1,33 @@
 # Maxence Cailleau, développement web & accompagnement SEO
 
-> Je dessine, je code et je mets en ligne des sites pour des artisans, des commerçants et des indépendants. Ensuite je m'occupe chaque mois de leur place sur Google : fiche Google, site, avis. Une seule personne, du premier pixel à la mise en ligne. Basé à Angers, je travaille à distance partout en France, en français et en anglais.
+> J'accompagne des artisans, des commerçants et des indépendants dans le développement de leur visibilité en ligne : développement web, accompagnement SEO, GEO (visibilité dans les réponses des IA) et Google Ads. Un seul interlocuteur, présent chaque semaine et chaque mois. Basé à Angers, je travaille à distance partout en France, en français et en anglais.
 
 Contact : maxencecailleau.pro@gmail.com · https://maxencecailleau.fr
 
-## L'offre, en trois volets
+## Services
 
-- Création & design : création ou refonte d'un site sur mesure, pensé mobile d'abord, une page par prestation, un bouton d'appel toujours visible. Maquette validée avant le code, on échange à chaque étape. Le code et le site appartiennent au client. À partir de 900 €.
-- Visibilité (SEO + GEO) : le référencement du site et la visibilité dans les réponses des IA, travaillés chaque mois. Un audit au départ puis les corrections techniques (vitesse, structure, balises, maillage), des contenus ajoutés chaque mois (pages prestation, pages ville, articles), la fiche Google réglée puis vivante, les avis, les annuaires et liens locaux, la lisibilité par ChatGPT, Perplexity et Gemini. Un rapport mensuel d'une page.
-- Sérénité : hébergement, sauvegardes, mises à jour, certificat, modifications courantes. Un seul interlocuteur du premier appel au rapport mensuel.
-- Option identité visuelle (logo, couleurs, typographies) sur devis.
-
-Pour qui : artisans, commerçants, indépendants et petites équipes qui vivent de demandes locales, prêts à travailler leur visibilité sur 9 mois. Les 7 étapes : appel de 30 minutes, mots-clés et structure, maquette, contenus, développement, mise en ligne, accompagnement mois après mois.
+- Développement web : création ou refonte d'un site, de la maquette à la mise en ligne.
+- Accompagnement SEO : le référencement travaillé chaque mois (site, fiche Google, avis, annuaires), avec un rapport clair.
+- GEO : la visibilité dans les réponses des IA (ChatGPT, Gemini, Perplexity).
+- Google Ads : des campagnes par besoin et par zone, un budget suivi.
 
 ## L'accompagnement
 
-À partir de 90 € HT par mois, engagement de 9 mois, aucun frais de mise en route. Toujours compris : hébergement et maintenance du site, modifications courantes, surveillance de la position sur Google, un rapport mensuel d'une page. Selon l'ambition : publications sur la fiche et réponses aux avis, collecte d'avis, pages ville et pages prestations, annuaires et citations, présence dans les réponses des IA (ChatGPT, Perplexity, Gemini). Aucune position Google n'est garantie : personne ne contrôle l'algorithme de Google.
+À partir de 90 € HT par mois, engagement de 9 mois, aucun frais de mise en route. Toujours compris : hébergement et maintenance du site, modifications courantes, surveillance de la position sur Google, un rapport mensuel d'une page. Aucune position Google n'est garantie : personne ne contrôle l'algorithme de Google.
 
 ## Pages
 
-- [Accueil](https://maxencecailleau.fr/) : le problème, l'approche, l'offre en trois volets, pour qui, les 7 étapes, qui je suis, les réalisations, les avis, le tarif, la FAQ
+- [Accueil](https://maxencecailleau.fr/) : les services, l'accompagnement, les clients, le contact
 - [L'accompagnement](https://maxencecailleau.fr/accompagnement) : la méthode, ce qui est compris, le prix, les engagements
+- [Boost](https://maxencecailleau.fr/clients/boost) : direction artistique, application mobile, communication
 
-## Sites en ligne (une page par site sous /realisations/)
+## Réalisations (une page par site sous /realisations/)
 
-- [Fenêtres-sur-Loir](https://maxencecailleau.fr/realisations/fenetres-sur-loir) : menuiserie en Anjou, site vitrine et accompagnement mensuel
+- [Fenêtres-sur-Loir](https://maxencecailleau.fr/realisations/fenetres-sur-loir) : menuiserie en Anjou
+- [Fenêtres & Vérandas Luz](https://maxencecailleau.fr/realisations/fenetres-luz) : menuiserie et vérandas en Charente-Maritime
+- [Malinge & Associés](https://maxencecailleau.fr/realisations/malinge-associes) : menuiserie et agencement dans les Mauges
 - [Victoria Luz](https://maxencecailleau.fr/realisations/victoria-luz) : tatoueuse, reconstruction corporelle
 - [Ciel en Couleurs](https://maxencecailleau.fr/realisations/ciel-en-couleurs) : fumigènes colorés pour événements
 - [Petit Tonnerre](https://maxencecailleau.fr/realisations/petit-tonnerre) : association culturelle
-- [Boost](https://maxencecailleau.fr/realisations/joinboost) : programme d'accélération, branding et maquettes
 - [Mamie SEO](https://maxencecailleau.fr/realisations/mamie-seo) : outil d'analyse de référencement
 - [Et si mamie était végé](https://maxencecailleau.fr/realisations/mamie-vege) : recettes végétariennes pour sportifs

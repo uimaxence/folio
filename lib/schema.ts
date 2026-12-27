@@ -14,9 +14,11 @@ export function graphe() {
         "@id": business,
         name: site.name,
         description:
-          "Développement web et accompagnement SEO local. Sites vitrines, refontes, référencement local et fiche Google pour artisans, commerçants et indépendants. Une seule personne, du premier pixel à la mise en ligne.",
+          "Développement web, accompagnement SEO, GEO (visibilité dans les réponses des IA) et Google Ads pour artisans, commerçants et indépendants. Un seul interlocuteur, présent chaque semaine et chaque mois.",
         url: site.url,
         email: site.email,
+        ...(site.telephone ? { telephone: site.telephone } : {}),
+        ...(site.siren ? { identifier: { "@type": "PropertyValue", propertyID: "SIREN", value: site.siren } } : {}),
         image: `${site.url}/avatar.jpg`,
         address: {
           "@type": "PostalAddress",
