@@ -17,17 +17,18 @@ Contact : maxencecailleau.pro@gmail.com · https://maxencecailleau.fr
 
 ## Pages
 
-- [Accueil](https://maxencecailleau.fr/) : les services, l'accompagnement, les clients, le contact
-- [L'accompagnement](https://maxencecailleau.fr/accompagnement) : la méthode, ce qui est compris, le prix, les engagements
-- [Boost](https://maxencecailleau.fr/clients/boost) : direction artistique, application mobile, communication
+- [Accueil](https://www.maxence-cailleau.fr/) : les services, l'accompagnement, les clients, le contact
+- [L'accompagnement](https://www.maxence-cailleau.fr/accompagnement) : la méthode, ce qui est compris, le prix, les engagements
+- [Menuiseries](https://www.maxence-cailleau.fr/menuisiers) : site, référencement et Google Ads pour les menuiseries, résultats mesurés
+- [Boost](https://www.maxence-cailleau.fr/clients/boost) : direction artistique, application mobile, communication
 
 ## Réalisations (une page par site sous /realisations/)
 
-- [Fenêtres-sur-Loir](https://maxencecailleau.fr/realisations/fenetres-sur-loir) : menuiserie en Anjou
-- [Fenêtres & Vérandas Luz](https://maxencecailleau.fr/realisations/fenetres-luz) : menuiserie et vérandas en Charente-Maritime
-- [Malinge & Associés](https://maxencecailleau.fr/realisations/malinge-associes) : menuiserie et agencement dans les Mauges
-- [Victoria Luz](https://maxencecailleau.fr/realisations/victoria-luz) : tatoueuse, reconstruction corporelle
-- [Ciel en Couleurs](https://maxencecailleau.fr/realisations/ciel-en-couleurs) : fumigènes colorés pour événements
-- [Petit Tonnerre](https://maxencecailleau.fr/realisations/petit-tonnerre) : association culturelle
-- [Mamie SEO](https://maxencecailleau.fr/realisations/mamie-seo) : outil d'analyse de référencement
-- [Et si mamie était végé](https://maxencecailleau.fr/realisations/mamie-vege) : recettes végétariennes pour sportifs
+- [Fenêtres-sur-Loir](https://www.maxence-cailleau.fr/realisations/fenetres-sur-loir) : menuiserie en Anjou
+- [Fenêtres & Vérandas Luz](https://www.maxence-cailleau.fr/realisations/fenetres-luz) : menuiserie et vérandas en Charente-Maritime
+- [Malinge & Associés](https://www.maxence-cailleau.fr/realisations/malinge-associes) : menuiserie et agencement dans les Mauges
+- [Victoria Luz](https://www.maxence-cailleau.fr/realisations/victoria-luz) : tatoueuse, reconstruction corporelle
+- [Ciel en Couleurs](https://www.maxence-cailleau.fr/realisations/ciel-en-couleurs) : fumigènes colorés pour événements
+- [Petit Tonnerre](https://www.maxence-cailleau.fr/realisations/petit-tonnerre) : association culturelle
+- [Mamie SEO](https://www.maxence-cailleau.fr/realisations/mamie-seo) : outil d'analyse de référencement
+- [Et si mamie était végé](https://www.maxence-cailleau.fr/realisations/mamie-vege) : recettes végétariennes pour sportifs

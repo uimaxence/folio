@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Apparait } from "./components/apparait";
+import { AvisListe } from "./components/avis";
 import { ClientsGrid } from "./components/clients-grid";
 import { Contact } from "./components/contact";
 import { JsonLd } from "./components/json-ld";
 import { ServicesRangee } from "./components/services-rangee";
 import { Signature } from "./components/signature";
+import { Tarifs } from "./components/tarifs";
 import { Widget, type WidgetType } from "./components/widgets";
-import { graphe } from "@/lib/schema";
-import { site } from "@/lib/site";
+import { avis } from "@/data/avis";
+import { faqAccueil } from "@/lib/faq";
+import { faqPage, graphe } from "@/lib/schema";
+import { site, telHref } from "@/lib/site";
 import { resultats } from "@/data/resultats";
 import { fr } from "@/lib/texte";
 
@@ -60,11 +64,28 @@ const accompagnement = [
   },
 ];
 
+const deroule = [
+  {
+    titre: "Un premier échange",
+    texte: "Gratuit, 30 minutes. Votre métier, vos clients, ce que vous attendez du site. Vous repartez avec un avis honnête et un ordre de prix.",
+  },
+  { titre: "La maquette", texte: "Vous voyez le site avant qu’il soit développé. Nous l’ajustons ensemble jusqu’à ce qu’il vous ressemble." },
+  {
+    titre: "Le développement",
+    texte: "Un site rapide, lisible sur mobile, avec une page par prestation. Pensé pour Google dès le départ.",
+  },
+  {
+    titre: "La mise en ligne, puis le suivi",
+    texte: "Nom de domaine, mails, statistiques. Ensuite, chaque mois : modifications, référencement, rapport.",
+  },
+];
+
 /* Trois choses à comprendre : ce que je fais, que je suis présent chaque semaine, avec qui je travaille. */
 export default function Accueil() {
   return (
     <>
       <JsonLd data={graphe()} />
+      <JsonLd data={faqPage(faqAccueil)} />
 
       <section className="hero">
         <div className="conteneur">
@@ -76,8 +97,9 @@ export default function Accueil() {
             <ServicesRangee services={services.map((s) => ({ titre: s.titre, ligne: s.lignes[0] }))} />
           </div>
           <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-6 entree" style={{ animationDelay: "220ms" }}>
-            <a href="#contact" className="btn btn-principal">
-              Me contacter
+            {/* Appeler, c'est le plus court chemin : le numéro est visible, un toucher suffit sur mobile. */}
+            <a href={telHref} className="btn btn-principal">
+              Appeler le {site.telephone.replace(/ /g, "\u00a0")}
             </a>
             <a href="#clients" className="btn btn-secondaire">
               Voir mes clients
@@ -135,6 +157,12 @@ export default function Accueil() {
           <div className="mt-8">
             <ClientsGrid />
           </div>
+          <p className="mt-8 petit">
+            Vous êtes menuisier&nbsp;?{" "}
+            <Link href="/menuisiers" className="lien">
+              Voir ce que je fais pour les menuiseries
+            </Link>
+          </p>
         </div>
       </section>
 
@@ -166,7 +194,49 @@ export default function Accueil() {
         </div>
       </section>
 
-      <Contact />
+      <section id="avis" className="section section-alt">
+        <div className="conteneur">
+          <h2>Ce qu’en disent mes clients.</h2>
+          <Apparait className="mt-12">
+            <AvisListe avis={avis} />
+          </Apparait>
+        </div>
+      </section>
+
+      <section id="deroule" className="section">
+        <div className="conteneur">
+          <h2>Comment se passe un projet de site.</h2>
+          <Apparait className="colonnes colonnes-4 mt-12 echelonne">
+            {deroule.map((e, i) => (
+              <div key={e.titre}>
+                <p className="mini secondaire">Étape {i + 1}</p>
+                <h3 className="mt-2">{e.titre}</h3>
+                <p>{fr(e.texte)}</p>
+              </div>
+            ))}
+          </Apparait>
+        </div>
+      </section>
+
+      <Tarifs alt />
+
+      <section id="questions" className="section">
+        <div className="conteneur grille">
+          <h2 className="lg:col-span-5!">Les questions qu’on me pose avant de commencer.</h2>
+          <div className="faq lg:col-start-7! lg:col-span-6!">
+            {faqAccueil.map((f) => (
+              <details key={f.q}>
+                <summary>{fr(f.q)}</summary>
+                <p>{fr(f.r)}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <Contact
+        texte="Un premier échange de 30 minutes, gratuit et sans engagement. Appelez-moi ou écrivez-moi : je vous réponds directement, et vite."
+      />
     </>
   );
 }

@@ -8,7 +8,7 @@ export const site = {
   name: "Maxence Cailleau",
   /** Accroche officielle, toujours écrite ainsi. */
   accroche: "développement web & accompagnement SEO",
-  url: "https://maxencecailleau.fr",
+  url: "https://www.maxence-cailleau.fr",
   email: "maxencecailleau.pro@gmail.com",
   /** Tel qu'il s'affiche. Vide = non affiché. */
   telephone: "07 87 94 98 06",
