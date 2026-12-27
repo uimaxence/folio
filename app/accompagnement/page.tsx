@@ -7,14 +7,14 @@ import { avecSource, chiffres, euros, site } from "@/lib/site";
 import { fr } from "@/lib/texte";
 
 export const metadata: Metadata = {
-  title: `Accompagnement référencement local, à partir de ${site.tarifs.accompagnement} € par mois`,
+  title: "Accompagnement référencement local sur devis, pour artisans et commerçants",
   description:
     "Référencement de votre site (SEO), visibilité dans les IA (GEO), fiche Google et avis, gérés par une seule personne chaque mois. Audit, contenus, technique, hébergement compris. Engagement de 9 mois, un rapport d'une page.",
   alternates: { canonical: "/accompagnement" },
   openGraph: {
     title: "Être trouvé sur Google, puis être appelé.",
     description:
-      "Accompagnement mensuel de référencement local pour artisans, commerçants et indépendants. À partir de 90 € par mois.",
+      "Accompagnement mensuel de référencement local pour artisans, commerçants et indépendants. Sur devis, construit pour chaque activité.",
     url: "/accompagnement",
   },
 };
@@ -91,7 +91,7 @@ export default function Accompagnement() {
       <section className="hero">
         <div className="conteneur">
           <p className="petit secondaire">
-            Accompagnement mensuel · à partir de {euros(site.tarifs.accompagnement)} par mois
+            Accompagnement mensuel · sur devis
           </p>
           <h1 className="mt-6">Être trouvé sur Google, puis être appelé.</h1>
           <p className="intro mt-8">
@@ -103,7 +103,7 @@ export default function Accompagnement() {
               Me contacter
             </a>
             <a href="#prix" className="btn btn-secondaire">
-              Voir les prix
+              Ce qui fait le prix
             </a>
           </div>
         </div>
@@ -185,9 +185,10 @@ export default function Accompagnement() {
       <section id="prix" className="section">
         <div className="conteneur grille">
           <div className="lg:col-span-5!">
-            <h2>À partir de {euros(site.tarifs.accompagnement)} par mois.</h2>
+            <h2>Un accompagnement sur devis.</h2>
             <p className="intro mt-6">
-              Prix HT. Engagement de {site.tarifs.engagementMois}&nbsp;mois&nbsp;: la durée qu’il faut pour
+              Chaque accompagnement est construit pour votre activité, votre zone et vos objectifs. Engagement de{" "}
+              {site.tarifs.engagementMois}&nbsp;mois&nbsp;: la durée qu’il faut pour
               construire une place dans le top 3 et la tenir. Aucun frais de mise en route.
             </p>
             <p className="mt-4 max-w-[60ch]">

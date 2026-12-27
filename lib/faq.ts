@@ -55,7 +55,7 @@ export const faqAccueil: Question[] = [
   },
   {
     q: "Qu'est-ce qui fait varier le prix ?",
-    r: `Le nombre de pages, les fonctions (demande de devis, prise de rendez-vous), les contenus à écrire et le niveau de référencement visé. Le site démarre à ${euros(site.tarifs.site)}, l'accompagnement à ${euros(site.tarifs.accompagnement)} par mois. Après un premier échange, vous recevez un devis poste par poste.`,
+    r: `Le nombre de pages, les fonctions (demande de devis, prise de rendez-vous), les contenus à écrire et le niveau de référencement visé. Le site démarre à ${euros(site.tarifs.site)} ; l'accompagnement est sur devis, construit pour votre activité. Après un premier échange, vous recevez un devis poste par poste.`,
   },
   {
     q: `Travaillez-vous seulement autour d'${site.ville} ?`,

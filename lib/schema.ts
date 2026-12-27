@@ -48,14 +48,7 @@ export function graphe() {
           },
           {
             "@type": "Offer",
-            itemOffered: { "@type": "Service", name: "Accompagnement référencement local mensuel" },
-            priceCurrency: "EUR",
-            priceSpecification: {
-              "@type": "UnitPriceSpecification",
-              minPrice: site.tarifs.accompagnement,
-              priceCurrency: "EUR",
-              unitCode: "MON",
-            },
+            itemOffered: { "@type": "Service", name: "Accompagnement référencement local mensuel, sur devis" },
           },
         ],
       },

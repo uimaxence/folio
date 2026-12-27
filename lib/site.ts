@@ -25,8 +25,7 @@ export const site = {
     site: 900,
     /** À CONFIRMER : même prix qu'une création, ou « Sur devis après un premier appel ». */
     refonte: 900,
-    /** Accompagnement mensuel HT, « à partir de ». */
-    accompagnement: 90,
+    /* L'accompagnement est toujours sur devis : construit pour chaque activité, aucun prix affiché. */
     engagementMois: 9,
   },
 };
