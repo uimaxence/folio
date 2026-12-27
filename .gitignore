@@ -49,3 +49,4 @@ next-env.d.ts
 # vieille copie du site et captures de travail, jamais versionnées
 /jolly-goldwasser-82dacd/
 /image.png
+.env*.local

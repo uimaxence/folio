@@ -1,0 +1,519 @@
+/* ------------------------------------------------------------------
+   Espace privé /admin. Reprend les tokens du site (globals.css, :root) :
+   blanc, encre, un seul accent violet, filets de 1 px, angles droits.
+   Pastilles de statut : un point de couleur, le texte reste à l'encre.
+------------------------------------------------------------------- */
+
+/* L'en-tête et le pied du site public n'ont rien à faire ici. */
+body:has(.adm) {
+  padding-top: 0;
+}
+body:has(.adm) > .entete,
+body:has(.adm) > .pied {
+  display: none;
+}
+
+.adm {
+  --p-a-appeler: rgba(17, 17, 17, 0.32);
+  --p-pas-de-reponse: #c98a1b;
+  --p-a-rappeler: var(--accent);
+  --p-en-attente: #3b82c4;
+  --p-rdv-pris: var(--vert);
+  --p-pas-interesse: rgba(17, 17, 17, 0.16);
+  --p-erreur: #c0392b;
+}
+
+.adm-page {
+  max-width: calc(1200px + 2 * var(--marge));
+  margin-inline: auto;
+  padding: var(--e3) var(--marge) var(--e12);
+}
+
+.adm-titre {
+  font-size: 24px;
+  line-height: 1.2;
+}
+.adm-sous-titre {
+  font-family: var(--font-titre);
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: var(--e1);
+}
+
+.adm-lien {
+  font-size: var(--t-petit);
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  min-height: 40px;
+  padding-inline: 4px;
+}
+.adm-lien:hover {
+  color: var(--ink);
+}
+.adm-danger {
+  color: var(--p-erreur);
+}
+.adm-danger:hover {
+  color: #922b21;
+}
+
+/* ---------- connexion ---------- */
+
+.adm-connexion {
+  max-width: 360px;
+  margin: 18vh auto 0;
+  padding-inline: var(--marge);
+  display: grid;
+  gap: var(--e3);
+}
+.adm-connexion .btn {
+  height: 44px;
+}
+.adm-erreur {
+  color: var(--p-erreur);
+  font-size: var(--t-petit);
+}
+
+/* ---------- haut de page ---------- */
+
+.adm-haut {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e2);
+  padding-bottom: var(--e3);
+}
+.adm-haut-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+}
+
+/* ---------- compteurs ---------- */
+
+.adm-compteurs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+@media (min-width: 768px) {
+  .adm-compteurs {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.adm-compteurs button {
+  width: 100%;
+  display: grid;
+  gap: 2px;
+  padding: var(--e2);
+  text-align: left;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  transition: background-color 150ms ease-out;
+}
+.adm-compteurs button:hover {
+  background: var(--bg-alt);
+}
+.adm-compteurs button[aria-pressed="true"] {
+  box-shadow: inset 0 -2px 0 var(--accent);
+  background: var(--bg-alt);
+}
+.adm-compteur-n {
+  font-family: var(--font-titre);
+  font-size: var(--t-chiffre);
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.adm-compteur-l {
+  font-size: var(--t-mini);
+  color: var(--ink-2);
+}
+
+/* ---------- outils ---------- */
+
+.adm-outils {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--e1);
+  margin-top: var(--e3);
+}
+@media (min-width: 768px) {
+  .adm-outils {
+    grid-template-columns: 1fr 220px auto;
+  }
+}
+.adm-outils .btn {
+  height: 44px;
+}
+
+/* Champs : 16 px pour que Safari iOS ne zoome pas. */
+.adm input,
+.adm select,
+.adm textarea {
+  width: 100%;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line-fort);
+  border-radius: var(--r-bouton);
+  transition: border-color 150ms ease-out;
+}
+.adm input,
+.adm select {
+  height: 44px;
+  padding-inline: 12px;
+}
+.adm textarea {
+  padding: 10px 12px;
+  resize: vertical;
+  line-height: 1.45;
+}
+.adm input:hover,
+.adm select:hover,
+.adm textarea:hover {
+  border-color: var(--ink-2);
+}
+.adm input:focus-visible,
+.adm select:focus-visible,
+.adm textarea:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.adm select {
+  appearance: none;
+  padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5' fill='none' stroke='%23111' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px;
+}
+
+.adm-champ {
+  display: grid;
+  gap: 4px;
+}
+.adm-champ > span {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--t-mini);
+  color: var(--ink-2);
+}
+.adm-champ-lien {
+  color: var(--accent);
+}
+.adm-champ-large {
+  margin-top: var(--e2);
+}
+
+.adm-grille {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--e2);
+}
+@media (min-width: 600px) {
+  .adm-grille {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1000px) {
+  .adm-grille {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ---------- ajout ---------- */
+
+.adm-ajout {
+  margin-top: var(--e2);
+  padding: var(--e3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-carte);
+  background: var(--bg-alt);
+}
+.adm-ajout-actions {
+  display: flex;
+  gap: var(--e1);
+  margin-top: var(--e3);
+}
+.adm-ajout-actions .btn {
+  height: 44px;
+}
+
+/* ---------- liste ---------- */
+
+.adm-total {
+  margin-top: var(--e3);
+  margin-bottom: var(--e1);
+}
+.adm-vide {
+  padding: var(--e6) 0;
+  border-top: 1px solid var(--line);
+}
+.adm-liste {
+  border-top: 1px solid var(--line);
+}
+.adm-ligne {
+  border-bottom: 1px solid var(--line);
+  padding-block: var(--e2);
+}
+.adm-ligne[data-ouvert="true"] {
+  background: var(--bg-alt);
+  margin-inline: calc(-1 * var(--e2));
+  padding-inline: var(--e2);
+}
+
+/* Mobile : nom sur toute la largeur, puis téléphone et statut côte à côte, puis les dates. */
+.adm-resume {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "ident ident"
+    "tel statut"
+    "dates dates";
+  gap: var(--e1) var(--e2);
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .adm-resume {
+    grid-template-columns: minmax(200px, 1.4fr) 150px 190px 1.6fr;
+    grid-template-areas: "ident tel statut dates";
+  }
+}
+
+.adm-ident {
+  grid-area: ident;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: var(--e1);
+  text-align: left;
+  min-height: 44px;
+  align-content: center;
+}
+.adm-nom {
+  font-weight: 600;
+}
+.adm-lieu {
+  grid-row: 2;
+  font-size: var(--t-petit);
+}
+.adm-chevron {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  align-self: center;
+  width: 14px;
+  height: 14px;
+  color: var(--ink-2);
+  transition: transform 200ms ease-out;
+}
+.adm-ident[aria-expanded="true"] .adm-chevron {
+  transform: rotate(180deg);
+}
+.adm-ident:hover .adm-nom {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.adm-tel {
+  grid-area: tel;
+  font-variant-numeric: tabular-nums;
+}
+.adm-tel a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  font-weight: 500;
+}
+.adm-tel a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.adm-tel span {
+  font-size: var(--t-petit);
+}
+
+/* Pastille de statut : un select natif (le sélecteur du téléphone s'ouvre d'un toucher), avec un point devant. */
+.adm-pastille {
+  grid-area: statut;
+  position: relative;
+  display: block;
+}
+.adm-pastille::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--point, var(--p-a-appeler));
+  pointer-events: none;
+}
+.adm .adm-pastille select {
+  height: 36px;
+  padding-left: 28px;
+  font-size: 15px;
+  border-radius: 999px;
+  border-color: var(--line-fort);
+}
+.adm [data-statut="a_appeler"] {
+  --point: var(--p-a-appeler);
+}
+.adm [data-statut="pas_de_reponse"] {
+  --point: var(--p-pas-de-reponse);
+}
+.adm [data-statut="a_rappeler"] {
+  --point: var(--p-a-rappeler);
+}
+.adm [data-statut="en_attente"] {
+  --point: var(--p-en-attente);
+}
+.adm [data-statut="rdv_pris"] {
+  --point: var(--p-rdv-pris);
+}
+.adm [data-statut="pas_interesse"] {
+  --point: var(--p-pas-interesse);
+}
+.adm-pastille[data-statut="rdv_pris"] select {
+  font-weight: 600;
+}
+
+.adm-dates {
+  grid-area: dates;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e1) var(--e2);
+}
+.adm-date {
+  display: grid;
+  gap: 2px;
+  flex: 1 1 140px;
+  max-width: 220px;
+}
+.adm-date > span {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.adm .adm-date input {
+  height: 36px;
+  padding-inline: 8px;
+  font-size: 15px;
+}
+.adm-date[data-accent] > span {
+  color: var(--accent);
+  font-weight: 600;
+}
+.adm .adm-date[data-accent] input {
+  border-color: var(--accent);
+}
+
+.adm-apercu {
+  margin-top: var(--e1);
+  font-size: var(--t-petit);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- détail ---------- */
+
+.adm-detail {
+  margin-top: var(--e3);
+  padding-top: var(--e3);
+  border-top: 1px solid var(--line);
+}
+.adm-historique {
+  margin-top: var(--e4);
+}
+.adm-journal {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--e1);
+  margin-bottom: var(--e2);
+}
+.adm-journal .btn {
+  height: 44px;
+}
+.adm-appels {
+  display: grid;
+}
+.adm-appels li {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 4px var(--e2);
+  align-items: baseline;
+  padding-block: 10px;
+  border-top: 1px solid var(--line);
+  font-size: var(--t-petit);
+}
+.adm-appel-date {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+.adm-appel-statut {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.adm-appel-statut::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--point);
+}
+@media (max-width: 599px) {
+  .adm-appels li {
+    grid-template-columns: auto 1fr;
+  }
+  .adm-appel-note {
+    grid-column: 1 / -1;
+  }
+}
+.adm-detail-pied {
+  margin-top: var(--e3);
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ---------- retour d'enregistrement ---------- */
+
+.adm-etat {
+  position: fixed;
+  left: 50%;
+  bottom: max(var(--e2), env(safe-area-inset-bottom));
+  transform: translate(-50%, 8px);
+  max-width: calc(100vw - 2 * var(--e2));
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: var(--t-mini);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 200ms ease-out,
+    transform 200ms ease-out;
+}
+.adm-etat:not([data-type="repos"]) {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.adm-etat[data-type="erreur"] {
+  background: var(--p-erreur);
+}
+@media (prefers-reduced-motion: reduce) {
+  .adm-etat,
+  .adm-chevron {
+    transition: none;
+  }
+}
