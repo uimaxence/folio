@@ -1,6 +1,6 @@
 // Crée les tables du suivi de prospection, puis insère les menuisiers de départ.
-// Usage : node --env-file=.env.local scripts/prospection-db.mjs [schema|seed]
-// Sans argument : les deux, dans l'ordre. Les deux scripts sont idempotents.
+// Usage : node --env-file=.env.local scripts/prospection-db.mjs [schema|seed|agenda]
+// Sans argument : schema puis seed. Tous les scripts sont idempotents.
 import { readFile } from "node:fs/promises";
 import { neon, neonConfig } from "@neondatabase/serverless";
 
@@ -16,8 +16,8 @@ const etape = process.argv[2];
 const fichiers = etape ? [etape] : ["schema", "seed"];
 
 for (const nom of fichiers) {
-  if (nom !== "schema" && nom !== "seed") {
-    console.error(`Étape inconnue : ${nom} (attendu : schema ou seed)`);
+  if (!["schema", "seed", "agenda"].includes(nom)) {
+    console.error(`Étape inconnue : ${nom} (attendu : schema, seed ou agenda)`);
     process.exit(1);
   }
   const texte = await readFile(new URL(`../db/prospection/${nom}.sql`, import.meta.url), "utf8");
@@ -31,4 +31,5 @@ for (const nom of fichiers) {
 }
 
 const [{ total }] = await sql.query("select count(*)::int as total from prospects");
-console.log(`${total} menuisier(s) en base.`);
+const [{ indispos }] = await sql.query("select count(*)::int as indispos from indisponibilites").catch(() => [{ indispos: 0 }]);
+console.log(`${total} menuisier(s) et ${indispos} indisponibilité(s) en base.`);

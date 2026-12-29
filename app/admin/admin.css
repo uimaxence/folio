@@ -517,3 +517,376 @@ body:has(.adm) > .pied {
     transition: none;
   }
 }
+
+/* ---------- onglets ---------- */
+
+.adm-onglets {
+  display: flex;
+  gap: var(--e3);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: var(--e3);
+}
+.adm-onglets button {
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--ink-2);
+  box-shadow: inset 0 -2px 0 transparent;
+  transition:
+    color 150ms ease-out,
+    box-shadow 150ms ease-out;
+}
+.adm-onglets button:hover {
+  color: var(--ink);
+}
+.adm-onglets button[aria-selected="true"] {
+  color: var(--ink);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+/* ---------- rendez-vous dans une ligne ---------- */
+
+.adm-rdv {
+  display: grid;
+  gap: 2px;
+  justify-items: start;
+}
+.adm-rdv .adm-lien {
+  min-height: 32px;
+}
+.adm-alerte {
+  font-size: var(--t-mini);
+  color: var(--p-erreur);
+}
+
+/* ---------- agenda ---------- */
+
+.adm-large {
+  display: none;
+}
+@media (min-width: 900px) {
+  .adm-large {
+    display: inline;
+  }
+}
+
+.adm-bandeau {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e1);
+  padding: var(--e1) var(--e2);
+  margin-bottom: var(--e2);
+  border-left: 2px solid var(--accent);
+  background: var(--bg-alt);
+}
+.adm-agenda-regle {
+  margin-bottom: var(--e2);
+}
+
+.adm-agenda-corps {
+  display: grid;
+  gap: var(--e4);
+}
+@media (min-width: 1000px) {
+  .adm-agenda-corps {
+    grid-template-columns: minmax(0, 1.7fr) minmax(320px, 1fr);
+    align-items: start;
+  }
+}
+
+.adm-cal-haut {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--e1);
+}
+.adm-cal-haut .adm-sous-titre {
+  margin: 0;
+}
+.adm-cal-nav {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: var(--r-bouton);
+}
+.adm-cal-nav:hover {
+  border-color: var(--ink-2);
+}
+.adm-cal-nav svg {
+  width: 14px;
+  height: 14px;
+}
+
+.adm-cal-grille {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+.adm-cal-entete {
+  padding: 6px 4px;
+  font-size: var(--t-mini);
+  color: var(--ink-2);
+  text-align: center;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.adm-cal-jour {
+  position: relative;
+  min-height: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 2px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  transition: background-color 150ms ease-out;
+}
+@media (min-width: 900px) {
+  .adm-cal-jour {
+    min-height: 96px;
+    align-items: stretch;
+    text-align: left;
+    padding: 8px;
+  }
+}
+.adm-cal-jour:hover {
+  background: var(--bg-alt);
+}
+.adm-cal-jour[aria-selected="true"] {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.adm-cal-jour[data-weekend] {
+  background: var(--bg-alt);
+}
+.adm-cal-jour[data-hors] .adm-cal-num,
+.adm-cal-jour[data-passe] .adm-cal-num {
+  color: rgba(17, 17, 17, 0.32);
+}
+.adm-cal-num {
+  font-size: var(--t-petit);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 24px;
+}
+.adm-cal-jour[data-auj] .adm-cal-num {
+  align-self: center;
+  width: 24px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #ffffff;
+  text-align: center;
+}
+@media (min-width: 900px) {
+  .adm-cal-jour[data-auj] .adm-cal-num {
+    align-self: flex-start;
+  }
+}
+.adm-cal-info {
+  font-size: 12px;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+.adm-cal-info[data-type="libre"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+.adm-cal-info[data-type="complet"],
+.adm-cal-info[data-type="absent"] {
+  color: var(--ink-2);
+}
+.adm-cal-rdvs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+}
+@media (min-width: 900px) {
+  .adm-cal-rdvs {
+    display: grid;
+    gap: 2px;
+  }
+}
+/* Mobile : un point par rendez-vous. Ordinateur : l'heure et le nom. */
+.adm-cal-rdv {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--vert);
+}
+@media (min-width: 900px) {
+  .adm-cal-rdv {
+    width: auto;
+    height: auto;
+    border-radius: var(--r-bouton);
+    padding: 1px 4px;
+    background: rgba(30, 158, 90, 0.1);
+    border-left: 2px solid var(--vert);
+    font-size: 12px;
+    line-height: 1.35;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+.adm-journee {
+  display: grid;
+  gap: var(--e2);
+  align-content: start;
+}
+.adm-journee > .adm-sous-titre {
+  margin: 0;
+  line-height: 44px;
+}
+.adm-creneaux {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: var(--e1);
+}
+.adm-creneau {
+  width: 100%;
+  min-height: 44px;
+  display: grid;
+  place-content: center;
+  padding: 4px 6px;
+  border: 1px solid var(--line-fort);
+  border-radius: var(--r-bouton);
+  font-size: var(--t-petit);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  transition:
+    border-color 150ms ease-out,
+    background-color 150ms ease-out,
+    color 150ms ease-out;
+}
+button.adm-creneau:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.adm-creneau[aria-pressed="true"],
+.adm-creneau[aria-pressed="true"]:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+.adm-creneau[data-etat="occupe"],
+.adm-creneau[data-etat="passe"] {
+  border-color: var(--line);
+  color: rgba(17, 17, 17, 0.32);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+.adm-creneau[data-etat="rdv"] {
+  grid-column: span 2;
+  border-color: transparent;
+  border-left: 2px solid var(--vert);
+  background: rgba(30, 158, 90, 0.1);
+  text-align: left;
+  place-content: center start;
+}
+.adm-creneau-nom {
+  font-size: 12px;
+  font-weight: 600;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.adm-reservation {
+  display: grid;
+  gap: var(--e1);
+  padding: var(--e2);
+  border: 1px solid var(--accent);
+  border-radius: var(--r-carte);
+}
+.adm-reservation .adm-ajout-actions {
+  margin-top: var(--e1);
+}
+
+.adm-indispos {
+  display: grid;
+  gap: var(--e1);
+  padding-top: var(--e2);
+  border-top: 1px solid var(--line);
+}
+.adm-indispos-titre {
+  font-size: var(--t-petit);
+  font-weight: 600;
+}
+.adm-indispos ul li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e1);
+  font-size: var(--t-petit);
+  border-bottom: 1px solid var(--line);
+}
+.adm-blocage {
+  display: grid;
+  gap: var(--e1);
+  margin-top: var(--e1);
+}
+.adm-blocage-heures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--e1);
+}
+.adm-blocage .btn {
+  height: 44px;
+}
+.adm-case {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e1);
+  min-height: 44px;
+  font-size: var(--t-petit);
+}
+.adm .adm-case input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+.adm-avenir {
+  margin-top: var(--e6);
+  padding-top: var(--e3);
+  border-top: 1px solid var(--line);
+}
+.adm-avenir ol {
+  border-top: 1px solid var(--line);
+}
+.adm-avenir li {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px var(--e2);
+  padding-block: var(--e1);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--t-petit);
+}
+@media (min-width: 768px) {
+  .adm-avenir li {
+    grid-template-columns: 260px 1fr auto;
+    align-items: center;
+  }
+}
+.adm-avenir-date {
+  text-align: left;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--line-fort);
+  min-height: 32px;
+}
+.adm-avenir-date:hover {
+  color: var(--accent);
+}
+.adm-avenir-tel {
+  font-variant-numeric: tabular-nums;
+}

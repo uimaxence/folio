@@ -1,5 +1,5 @@
 import { connection } from "next/server";
-import { baseConfiguree, listerProspects } from "@/lib/admin/db";
+import { baseConfiguree, listerIndispos, listerProspects } from "@/lib/admin/db";
 import { aujourdhui } from "@/lib/admin/prospection";
 import { authConfiguree, sessionValide } from "@/lib/admin/session";
 import { Connexion } from "./connexion";
@@ -21,6 +21,6 @@ export default async function PageProspection() {
 
   if (!(await sessionValide())) return <Connexion />;
 
-  const prospects = await listerProspects();
-  return <Tableau initial={prospects} jour={aujourdhui()} />;
+  const [prospects, indispos] = await Promise.all([listerProspects(), listerIndispos()]);
+  return <Tableau initial={prospects} indisposInitiales={indispos} jour={aujourdhui()} />;
 }

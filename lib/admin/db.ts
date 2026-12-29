@@ -1,5 +1,6 @@
 import "server-only";
 import { neon, neonConfig, type NeonQueryFunction } from "@neondatabase/serverless";
+import type { ChampsIndispo, Indispo } from "./agenda";
 import { aujourdhui, type Appel, type ChampsProspect, type Prospect, type Statut } from "./prospection";
 
 /* Accès à la base Postgres Neon (DATABASE_URL), par le pilote HTTP : une requête = un appel, rien à fermer. */
@@ -137,6 +138,32 @@ export async function ajouterAppel(id: number, note: string, date: string | null
 
 export async function supprimerProspect(id: number): Promise<boolean> {
   const lignes = (await sql().query(`delete from prospects where id = $1 returning id`, [id])) as unknown[];
+  return lignes.length > 0;
+}
+
+/* ---------- agenda : indisponibilités de Maxence ---------- */
+
+const COLONNES_INDISPO = `id, to_char(jour, 'YYYY-MM-DD') as jour, to_char(debut, 'HH24:MI') as debut,
+  to_char(fin, 'HH24:MI') as fin, libelle`;
+
+/** Les indisponibilités à partir d'un mois avant aujourd'hui : le passé lointain ne sert plus. */
+export async function listerIndispos(): Promise<Indispo[]> {
+  return (await sql().query(
+    `select ${COLONNES_INDISPO} from indisponibilites where jour >= $1::date - 31 order by jour, debut nulls first, id`,
+    [aujourdhui()],
+  )) as Indispo[];
+}
+
+export async function creerIndispo(c: ChampsIndispo): Promise<Indispo> {
+  const lignes = (await sql().query(
+    `insert into indisponibilites (jour, debut, fin, libelle) values ($1, $2, $3, $4) returning ${COLONNES_INDISPO}`,
+    [c.jour, c.debut, c.fin, c.libelle],
+  )) as Indispo[];
+  return lignes[0];
+}
+
+export async function supprimerIndispo(id: number): Promise<boolean> {
+  const lignes = (await sql().query(`delete from indisponibilites where id = $1 returning id`, [id])) as unknown[];
   return lignes.length > 0;
 }
 

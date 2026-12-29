@@ -39,3 +39,16 @@ create table if not exists tentatives_connexion (
   le timestamptz not null default now()
 );
 create index if not exists tentatives_connexion_idx on tentatives_connexion (ip, le);
+
+-- Agenda de Maxence : ses indisponibilités, pour que les rendez-vous tombent sur un créneau libre.
+-- Sans heures : absent toute la journée. Les libellés restent neutres (« Absent »), l'agenda est privé.
+create table if not exists indisponibilites (
+  id      serial primary key,
+  jour    date not null,
+  debut   time,
+  fin     time,
+  libelle text not null default '' check (length(libelle) <= 80),
+  cree_le timestamptz not null default now(),
+  check ((debut is null and fin is null) or (debut is not null and fin is not null and fin > debut))
+);
+create index if not exists indisponibilites_jour_idx on indisponibilites (jour);
